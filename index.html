@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procuraduría Agraria | Control de Solicitudes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #1f2937;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: #1f5d4f;
+      color: white;
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      background: white;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .legend-color {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid #999;
+      display: inline-block;
+    }
+
+    .legend-verde {
+      background: #39ff14;
+    }
+
+    .legend-amarillo {
+      background: #fff200;
+    }
+
+    .legend-rojo {
+      background: #fca5a5;
+    }
+
+    .legend-naranja {
+      background: #fdba74;
+    }
+    .legend-blanco {
+  background: #ffffff;
+}
+
+    .btn {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #1f5d4f;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-warning {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: white;
+    }
+
+    input[type="text"], select {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      min-width: 220px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .top-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      background: white;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      height: 18px;
+      margin-bottom: 0;
+    }
+
+    .top-scroll-inner {
+      height: 1px;
+    }
+
+    .table-wrapper {
+      background: white;
+      border-radius: 0 0 12px 12px;
+      overflow: auto;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 2200px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #2f6d5f;
+      color: white;
+      font-size: 12px;
+      padding: 12px 10px;
+      text-transform: uppercase;
+      border: 1px solid #dfe6e9;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    tbody td {
+      border: 1px solid #e5e7eb;
+      padding: 10px 8px;
+      font-size: 13px;
+      vertical-align: top;
+      text-align: center;
+      color: #000;
+    }
+
+    .fila-verde td {
+      background: #39ff14 !important;
+    }
+
+    .fila-amarillo td {
+      background: #fff200 !important;
+    }
+
+    .fila-rojo td {
+      background: #fca5a5 !important;
+    }
+
+    .fila-naranja td {
+      background: #fdba74 !important;
+    }
+    .fila-blanco td {
+  background: #ffffff !important;
+}
+
+    .acciones {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .empty {
+      padding: 30px;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    .loading {
+      padding: 20px;
+      text-align: center;
+      color: #374151;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar-left,
+      .toolbar-right {
+        width: 100%;
+      }
+
+      input[type="text"], select {
+        width: 100%;
+        min-width: 100%;
+      }
+
+      .legend {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>PROCURADURÍA AGRARIA</h1>
+      <p>Control de Solicitudes y Atención en el RAN</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <a href="agregar.html" class="btn btn-primary">+ Agregar registro</a>
+      </div>
+
+      <div class="toolbar-right">
+        <input type="text" id="busqueda" placeholder="Buscar por solicitud, municipio, ejido, trámite..." />
+        <select id="filtroColor">
+          <option value="">Todos los estados</option>
+          <option value="ENTREGADA O PARA ENTREGA">ENTREGADA O PARA ENTREGA</option>
+          <option value="PREVENIDA">PREVENIDA</option>
+          <option value="DENEGADA">DENEGADA</option>
+          <option value="DENEGADA Y ENTREGADA">DENEGADA Y ENTREGADA</option>
+          <option value="EN PENDIENTE A RESPUESTA">PENDIENTE A RESPUESTA</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-color legend-verde"></span>
+        <span>ENTREGADA O PARA ENTREGA</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color legend-amarillo"></span>
+        <span>PREVENIDA</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color legend-rojo"></span>
+        <span>DENEGADA</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color legend-naranja"></span>
+        <span>DENEGADA Y ENTREGADA</span>
+      </div>
+      <div class="legend-item">
+  <span class="legend-color legend-blanco"></span>
+  <span>EN PENDIENTE A RESPUESTA</span>
+</div>
+    </div>
+
+    <div id="topScroll" class="top-scroll">
+      <div id="topScrollInner" class="top-scroll-inner"></div>
+    </div>
+
+    <div id="tableWrapper" class="table-wrapper">
+      <div id="loading" class="loading">Cargando registros...</div>
+
+      <table id="tablaPrincipal">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Responsable del núcleo</th>
+            <th>Número de solicitud</th>
+            <th>Municipio</th>
+            <th>Ejido</th>
+            <th>Trámite</th>
+            <th>Solicitante</th>
+            <th>Titular anterior</th>
+            <th>Beneficiario</th>
+            <th>Certificado parcelario</th>
+            <th>Uso común</th>
+            <th>Número de parcela</th>
+            <th>Observaciones / Responsable</th>
+            <th>Estatus</th>
+            <th>ㅤㅤㅤㅤㅤㅤㅤㅤRespuestasㅤㅤㅤㅤㅤㅤㅤㅤ</th>
+            <th>Responsable de la actividad</th>
+            <th>Atención de solicitud en el RAN</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaBody"></tbody>
+      </table>
+
+      <div id="emptyState" class="empty" style="display:none;">
+        No hay registros capturados.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwNIUXMdsTm4o9dPPleuUQtO_rSHUVvWljWaVA6Jxq6w92JnQ8cN_iPIkqqIz3usoFypQ/exec";
+    let registrosGlobales = [];
+
+    function claseFilaPorEstado(estado) {
+      switch (estado) {
+        case 'ENTREGADA O PARA ENTREGA':
+          return 'fila-verde';
+        case 'PREVENIDA':
+          return 'fila-amarillo';
+        case 'DENEGADA':
+          return 'fila-rojo';
+        case 'DENEGADA Y ENTREGADA':
+          return 'fila-naranja';
+        case 'EN PENDIENTE A RESPUESTA':
+          return 'fila-blanco';
+        default:
+          return '';
+      }
+    }
+
+    function sincronizarScroll() {
+      const topScroll = document.getElementById('topScroll');
+      const tableWrapper = document.getElementById('tableWrapper');
+      const tabla = document.getElementById('tablaPrincipal');
+      const topScrollInner = document.getElementById('topScrollInner');
+
+      if (!topScroll || !tableWrapper || !tabla || !topScrollInner) return;
+
+      topScrollInner.style.width = tabla.scrollWidth + 'px';
+
+      if (!topScroll.dataset.syncReady) {
+        let syncingTop = false;
+        let syncingBottom = false;
+
+        topScroll.addEventListener('scroll', function () {
+          if (syncingTop) {
+            syncingTop = false;
+            return;
+          }
+          syncingBottom = true;
+          tableWrapper.scrollLeft = topScroll.scrollLeft;
+        });
+
+        tableWrapper.addEventListener('scroll', function () {
+          if (syncingBottom) {
+            syncingBottom = false;
+            return;
+          }
+          syncingTop = true;
+          topScroll.scrollLeft = tableWrapper.scrollLeft;
+        });
+
+        topScroll.dataset.syncReady = '1';
+      }
+    }
+
+    async function cargarRegistros() {
+      const loading = document.getElementById('loading');
+      const emptyState = document.getElementById('emptyState');
+      const tbody = document.getElementById('tablaBody');
+
+      loading.style.display = 'block';
+      emptyState.style.display = 'none';
+      tbody.innerHTML = '';
+
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+
+        if (!json.ok || !json.data) {
+          throw new Error('No se pudieron cargar los registros');
+        }
+
+        const filas = json.data;
+
+        if (filas.length <= 1) {
+          registrosGlobales = [];
+        } else {
+          registrosGlobales = filas.slice(1).map(fila => ({
+            id: fila[0] || '',
+            responsableNucleo: fila[1] || '',
+            numeroSolicitud: fila[2] || '',
+            municipio: fila[3] || '',
+            ejido: fila[4] || '',
+            tramite: fila[5] || '',
+            solicitante: fila[6] || '',
+            titularAnterior: fila[7] || '',
+            beneficiario: fila[8] || '',
+            certificadoParcelario: fila[9] || '',
+            usoComun: fila[10] || '',
+            numeroParcela: fila[11] || '',
+            observacionesResponsable: fila[12] || '',
+            estatus: fila[13] || '',
+            preguntas: fila[14] || '',
+            responsableActividad: fila[15] || '',
+            atencionRAN: fila[16] || '',
+            colorEstado: fila[17] || '',
+            timestamp: fila[18] || ''
+          }));
+        }
+
+        renderTabla();
+        setTimeout(sincronizarScroll, 50);
+      } catch (error) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        emptyState.textContent = 'Error al cargar los registros.';
+      } finally {
+        loading.style.display = 'none';
+      }
+    }
+
+    function renderTabla() {
+      const tbody = document.getElementById('tablaBody');
+      const emptyState = document.getElementById('emptyState');
+      const textoBusqueda = document.getElementById('busqueda').value.toLowerCase().trim();
+      const filtroColor = document.getElementById('filtroColor').value;
+
+      const registrosFiltrados = registrosGlobales.filter(reg => {
+        const contenido = `
+          ${reg.responsableNucleo}
+          ${reg.numeroSolicitud}
+          ${reg.municipio}
+          ${reg.ejido}
+          ${reg.tramite}
+          ${reg.solicitante}
+          ${reg.titularAnterior}
+          ${reg.beneficiario}
+          ${reg.certificadoParcelario}
+          ${reg.usoComun}
+          ${reg.numeroParcela}
+          ${reg.observacionesResponsable}
+          ${reg.estatus}
+          ${reg.preguntas}
+          ${reg.responsableActividad}
+          ${reg.atencionRAN}
+          ${reg.colorEstado}
+        `.toLowerCase();
+
+        const coincideBusqueda = contenido.includes(textoBusqueda);
+        const coincideColor = !filtroColor || reg.colorEstado === filtroColor;
+
+        return coincideBusqueda && coincideColor;
+      });
+
+      tbody.innerHTML = '';
+
+      if (registrosFiltrados.length === 0) {
+        emptyState.style.display = 'block';
+        const tabla = document.getElementById('tablaPrincipal');
+        const topScrollInner = document.getElementById('topScrollInner');
+        if (tabla && topScrollInner) {
+          topScrollInner.style.width = tabla.scrollWidth + 'px';
+        }
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      registrosFiltrados.forEach((reg, index) => {
+        const tr = document.createElement('tr');
+        tr.className = claseFilaPorEstado(reg.colorEstado);
+
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${reg.responsableNucleo}</td>
+          <td>${reg.numeroSolicitud}</td>
+          <td>${reg.municipio}</td>
+          <td>${reg.ejido}</td>
+          <td>${reg.tramite}</td>
+          <td>${reg.solicitante}</td>
+          <td>${reg.titularAnterior}</td>
+          <td>${reg.beneficiario}</td>
+          <td>${reg.certificadoParcelario}</td>
+          <td>${reg.usoComun}</td>
+          <td>${reg.numeroParcela}</td>
+          <td>${reg.observacionesResponsable}</td>
+          <td>${reg.estatus}</td>
+          <td>${reg.preguntas}</td>
+          <td>${reg.responsableActividad}</td>
+          <td>${reg.atencionRAN}</td>
+          <td>
+            <div class="acciones">
+              <a href="agregar.html?id=${encodeURIComponent(reg.id)}" class="btn btn-warning">Editar</a>
+              <button class="btn btn-danger" onclick="eliminarRegistro('${reg.id}')">Eliminar</button>
+            </div>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      const tabla = document.getElementById('tablaPrincipal');
+      const topScrollInner = document.getElementById('topScrollInner');
+      if (tabla && topScrollInner) {
+        topScrollInner.style.width = tabla.scrollWidth + 'px';
+      }
+    }
+
+    async function eliminarRegistro(id) {
+      const confirmar = confirm('¿Deseas eliminar este registro?');
+      if (!confirmar) return;
+
+      try {
+        const formData = new URLSearchParams();
+        formData.append('action', 'delete');
+        formData.append('id', id);
+
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: formData
+        });
+
+        const json = await res.json();
+
+        if (json.ok) {
+          await cargarRegistros();
+          alert('Registro eliminado correctamente.');
+        } else {
+          alert(json.mensaje || 'No se pudo eliminar el registro.');
+        }
+      } catch (error) {
+        alert('Error al eliminar el registro.');
+      }
+    }
+
+    document.getElementById('busqueda').addEventListener('input', renderTabla);
+    document.getElementById('filtroColor').addEventListener('change', renderTabla);
+
+    window.addEventListener('load', sincronizarScroll);
+    window.addEventListener('resize', sincronizarScroll);
+
+    cargarRegistros();
+  </script>
+</body>
+</html>

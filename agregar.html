@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agregar / Editar Registro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f4f6;
+      color: #1f2937;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .title {
+      background: #1f5d4f;
+      color: white;
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    .title p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .full {
+      margin-bottom: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn {
+      border: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: #1f5d4f;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .note {
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .row,
+      .row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">
+      <h1>PROCURADURÍA AGRARIA</h1>
+      <p>Registro y edición de solicitudes</p>
+    </div>
+
+    <div class="card">
+      <p class="note">
+        El campo <strong>No.</strong> se genera automáticamente en la tabla principal.
+      </p>
+
+      <form id="formRegistro">
+        <div class="row">
+          <div class="field">
+            <label for="responsableNucleo">Responsable del núcleo</label>
+            <input type="text" id="responsableNucleo" required />
+          </div>
+          <div class="field">
+            <label for="numeroSolicitud">Número de solicitud</label>
+            <input type="text" id="numeroSolicitud" />
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label for="municipio">Municipio</label>
+            <input type="text" id="municipio" required />
+          </div>
+          <div class="field">
+            <label for="ejido">Ejido</label>
+            <input type="text" id="ejido" required />
+          </div>
+          <div class="field">
+            <label for="tramite">Trámite</label>
+            <input type="text" id="tramite" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="solicitante">Solicitante</label>
+            <input type="text" id="solicitante" />
+          </div>
+          <div class="field">
+            <label for="titularAnterior">Titular anterior</label>
+            <input type="text" id="titularAnterior" />
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label for="beneficiario">Beneficiario</label>
+            <input type="text" id="beneficiario" />
+          </div>
+          <div class="field">
+            <label for="certificadoParcelario">Certificado parcelario</label>
+            <input type="text" id="certificadoParcelario" />
+          </div>
+          <div class="field">
+            <label for="usoComun">Uso común</label>
+            <input type="text" id="usoComun" />
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label for="numeroParcela">Número de parcela</label>
+            <input type="text" id="numeroParcela" />
+          </div>
+          <div class="field">
+            <label for="estatus">Estatus</label>
+            <input type="text" id="estatus" />
+          </div>
+          <div class="field">
+            <label for="colorEstado">Estado del trámite</label>
+            <select id="colorEstado">
+              <option value="">Selecciona una opción</option>
+              <option value="ENTREGADA O PARA ENTREGA">ENTREGADA O PARA ENTREGA</option>
+              <option value="PREVENIDA">PREVENIDA</option>
+              <option value="DENEGADA">DENEGADA</option>
+              <option value="DENEGADA Y ENTREGADA">DENEGADA Y ENTREGADA</option>
+              <option value="EN PENDIENTE A RESPUESTA">EN PENDIENTE A RESPUESTA</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="full field">
+          <label for="observacionesResponsable">Observaciones / Responsable</label>
+          <textarea id="observacionesResponsable"></textarea>
+        </div>
+
+        <div class="full field">
+          <label for="preguntas">Respuesta</label>
+          <textarea id="preguntas"></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="responsableActividad">Responsable de la actividad o acción</label>
+            <input type="text" id="responsableActividad" />
+          </div>
+          <div class="field">
+            <label for="atencionRAN">Atención de solicitud en el RAN</label>
+            <textarea id="atencionRAN"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="btnGuardar">Guardar registro</button>
+          <a href="index.html" class="btn btn-secondary">Cancelar</a>
+        </div>
+
+        <div class="status" id="mensajeEstado"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwNIUXMdsTm4o9dPPleuUQtO_rSHUVvWljWaVA6Jxq6w92JnQ8cN_iPIkqqIz3usoFypQ/exec";
+    const form = document.getElementById('formRegistro');
+    const btnGuardar = document.getElementById('btnGuardar');
+    const mensajeEstado = document.getElementById('mensajeEstado');
+    const params = new URLSearchParams(window.location.search);
+    const idEdicion = params.get('id');
+
+    function setMensaje(texto, color = '#1f2937') {
+      mensajeEstado.textContent = texto;
+      mensajeEstado.style.color = color;
+    }
+
+    async function cargarRegistroEnFormulario() {
+      if (!idEdicion) return;
+
+      setMensaje('Cargando registro...', '#374151');
+
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+
+        if (!json.ok || !json.data) {
+          throw new Error('No se pudieron cargar los datos');
+        }
+
+        const filas = json.data.slice(1);
+        const fila = filas.find(item => String(item[0]) === String(idEdicion));
+
+        if (!fila) {
+          setMensaje('No se encontró el registro para editar.', '#dc2626');
+          return;
+        }
+
+        document.getElementById('responsableNucleo').value = fila[1] || '';
+        document.getElementById('numeroSolicitud').value = fila[2] || '';
+        document.getElementById('municipio').value = fila[3] || '';
+        document.getElementById('ejido').value = fila[4] || '';
+        document.getElementById('tramite').value = fila[5] || '';
+        document.getElementById('solicitante').value = fila[6] || '';
+        document.getElementById('titularAnterior').value = fila[7] || '';
+        document.getElementById('beneficiario').value = fila[8] || '';
+        document.getElementById('certificadoParcelario').value = fila[9] || '';
+        document.getElementById('usoComun').value = fila[10] || '';
+        document.getElementById('numeroParcela').value = fila[11] || '';
+        document.getElementById('observacionesResponsable').value = fila[12] || '';
+        document.getElementById('estatus').value = fila[13] || '';
+        document.getElementById('preguntas').value = fila[14] || '';
+        document.getElementById('responsableActividad').value = fila[15] || '';
+        document.getElementById('atencionRAN').value = fila[16] || '';
+        document.getElementById('colorEstado').value = fila[17] || '';
+
+        setMensaje('Registro cargado para edición.', '#1f5d4f');
+      } catch (error) {
+        setMensaje('Error al cargar el registro.', '#dc2626');
+      }
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      btnGuardar.disabled = true;
+      setMensaje('Guardando registro...', '#374151');
+
+      try {
+        const formData = new URLSearchParams();
+
+        formData.append('action', idEdicion ? 'update' : 'add');
+        if (idEdicion) {
+          formData.append('id', idEdicion);
+        }
+
+        formData.append('responsableNucleo', document.getElementById('responsableNucleo').value.trim());
+        formData.append('numeroSolicitud', document.getElementById('numeroSolicitud').value.trim());
+        formData.append('municipio', document.getElementById('municipio').value.trim());
+        formData.append('ejido', document.getElementById('ejido').value.trim());
+        formData.append('tramite', document.getElementById('tramite').value.trim());
+        formData.append('solicitante', document.getElementById('solicitante').value.trim());
+        formData.append('titularAnterior', document.getElementById('titularAnterior').value.trim());
+        formData.append('beneficiario', document.getElementById('beneficiario').value.trim());
+        formData.append('certificadoParcelario', document.getElementById('certificadoParcelario').value.trim());
+        formData.append('usoComun', document.getElementById('usoComun').value.trim());
+        formData.append('numeroParcela', document.getElementById('numeroParcela').value.trim());
+        formData.append('observacionesResponsable', document.getElementById('observacionesResponsable').value.trim());
+        formData.append('estatus', document.getElementById('estatus').value.trim());
+        formData.append('preguntas', document.getElementById('preguntas').value.trim());
+        formData.append('responsableActividad', document.getElementById('responsableActividad').value.trim());
+        formData.append('atencionRAN', document.getElementById('atencionRAN').value.trim());
+        formData.append('colorEstado', document.getElementById('colorEstado').value);
+
+        const res = await fetch(API_URL, {
+  method: 'POST',
+  mode: 'cors',
+  body: formData
+});
+
+        const json = await res.json();
+
+        if (json.ok) {
+          setMensaje(idEdicion ? 'Registro actualizado correctamente.' : 'Registro agregado correctamente.', '#1f5d4f');
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 900);
+        } else {
+          setMensaje(json.mensaje || 'No se pudo guardar el registro.', '#dc2626');
+        }
+      } catch (error) {
+        setMensaje('Error al guardar el registro.', '#dc2626');
+      } finally {
+        btnGuardar.disabled = false;
+      }
+    });
+
+    cargarRegistroEnFormulario();
+  </script>
+</body>
+</html>
